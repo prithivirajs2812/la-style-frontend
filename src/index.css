@@ -1,0 +1,568 @@
+/* src/index.css */
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@400;500;600;700&display=swap');
+
+@theme {
+  --color-brand-pink: #B8245E; /* deep raspberry: sale / accent only, AA on white */
+  --color-brand-purple: #6B21A8;
+  --color-brand-deep: #1E0B36;
+  --color-brand-gold: #E3C06B;
+  --color-brand-cream: #FAF7F2;
+
+  --font-display: "Bodoni Moda", "Bodoni 72", "Bodoni MT", Didot, "Playfair Display", Georgia, serif;
+  --font-body: "Inter", sans-serif;
+  /* WCAG AA: the stock gray-400/500 fail on white, so they get a purple-tinted, darker value */
+  --color-gray-400: #6E6684;
+  --color-gray-500: #5E5675;
+  --font-pop: "Inter", sans-serif;
+}
+
+/* ---- Design tokens -------------------------------------------------------------
+   One source of truth for the premium look. Components below (.card, .btn, .input, ...)
+   and Tailwind utilities (bg-surface, text-ink, border-line, ...) both read these, and
+   dark mode only has to redefine the variables. */
+:root {
+  --surface: #ffffff;
+  --surface-2: #F6F2FB;
+  --ink: #2A0F4A;
+  --ink-soft: #4B3A66;
+  --line: #D9CFE6;
+  --gold: #C9A24A;
+  --gold-ink: #7A5C22;
+  --link: #6B21A8;
+  --accent: #2A0F4A;
+  --accent-hover: #4C1D95;
+  --danger: #B91C1C;
+  --danger-soft: #FEF2F2;
+  --ok: #047857;
+  --ok-soft: #ECFDF5;
+  --card-border: rgba(42, 15, 74, 0.08);
+  --card-shadow: 0 1px 2px rgba(42, 15, 74, 0.05), 0 12px 28px -16px rgba(42, 15, 74, 0.18);
+  --canvas: #FAF8F5;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --radius-ctl: 10px;
+  --radius-card: 14px;
+}
+.dark {
+  --surface: #2C2342;
+  --surface-2: #382E52;
+  --ink: #F4F0FB;
+  --ink-soft: #B3A7CB;
+  --line: rgba(255, 255, 255, 0.2);
+  --gold: #E9CB85;
+  --gold-ink: #E9CB85;
+  --link: #C4B5FD;
+  --accent: #6D28D9;
+  --accent-hover: #7C3AED;
+  --danger: #FF8FA3;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+  --ok: #6EE7B7;
+  --ok-soft: rgba(16, 185, 129, 0.14);
+  --card-border: rgba(255, 255, 255, 0.15);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 18px 40px -20px rgba(0, 0, 0, 0.55);
+  --canvas: #211A33;
+}
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-link: var(--link);
+  --color-canvas: var(--canvas);
+}
+
+body {
+  font-family: theme(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Small tracked-caps label above section titles */
+.eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+h1, h2, h3, .font-display {
+  font-family: theme(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.font-script {
+  font-family: theme(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* ---- Fun, bouncy motion system ---- */
+
+/* A springy hover-lift for cards, buttons, tiles — anything clickable */
+.hover-pop {
+  transition: transform 0.25s var(--ease-out),
+              box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .hover-pop:hover { transform: translateY(-2px); }
+}
+.hover-pop:active {
+  transform: scale(0.985);
+  transition-duration: 0.1s;
+}
+
+/* Button press feedback */
+.press {
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.85) translateY(8px); }
+  60% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop-in {
+  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+.hover\:animate-wiggle:hover {
+  animation: wiggle 0.4s ease-in-out;
+}
+
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.4); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.animate-heart-pop {
+  animation: heart-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---- Skeleton shimmer (loading states) ---- */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #EFE9F5 25%, #F7F3FB 37%, #EFE9F5 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-pop, .press, .animate-pop-in, .hover\:animate-wiggle:hover, .animate-heart-pop, .skeleton-shimmer {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .skeleton-shimmer {
+    background: #EFE9F5;
+  }
+}
+
+/* ---- Product image gallery (Swiper) ---- */
+.product-gallery {
+  --swiper-navigation-color: #1E0B36;
+  --swiper-navigation-size: 20px;
+}
+.product-gallery .swiper-button-next,
+.product-gallery .swiper-button-prev {
+  background: rgba(255, 255, 255, 0.85);
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.product-gallery .swiper-button-next::after,
+.product-gallery .swiper-button-prev::after {
+  font-size: 14px;
+  font-weight: 700;
+}
+.product-gallery-thumbs .swiper-slide {
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+.product-gallery-thumbs .swiper-slide-thumb-active {
+  opacity: 1;
+}
+.product-gallery-thumbs .swiper-slide-thumb-active > div {
+  border-color: #C9A24A;
+}
+.product-gallery .swiper-zoom-container {
+  cursor: zoom-in;
+}
+/* ---- Home page promo banner ---- */
+
+@keyframes banner-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.banner-gradient {
+  background-size: 200% 200%;
+  animation: banner-gradient-shift 14s ease-in-out infinite;
+}
+
+@keyframes banner-float {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+.banner-float {
+  animation: banner-float 5s ease-in-out infinite;
+}
+
+@keyframes banner-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.12); }
+  66% { transform: translate(-20px, 25px) scale(0.94); }
+}
+.banner-blob {
+  animation: banner-blob 12s ease-in-out infinite;
+}
+
+/* Particles: position/size/timing come from inline styles (see BannerEffects.jsx). */
+@keyframes banner-confetti-fall {
+  0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 0px), 640px, 0) rotate(720deg); opacity: 0.9; }
+}
+.banner-confetti {
+  position: absolute;
+  top: 0;
+  border-radius: 2px;
+  animation: banner-confetti-fall linear infinite;
+  will-change: transform;
+}
+
+@keyframes banner-twinkle {
+  0%, 100% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+.banner-sparkle {
+  position: absolute;
+  color: #fff;
+  line-height: 1;
+  animation: banner-twinkle ease-in-out infinite;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes banner-bubble-rise {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate3d(var(--drift, 0px), -640px, 0) scale(1.1); opacity: 0; }
+}
+.banner-bubble {
+  position: absolute;
+  bottom: -60px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.06));
+  animation: banner-bubble-rise ease-in infinite;
+  will-change: transform;
+}
+
+/* Call-to-action: a light sweep plus a soft ripple to draw the eye. */
+@keyframes banner-cta-ripple {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 18px rgba(255, 255, 255, 0); }
+}
+@keyframes banner-cta-shine {
+  0%, 55% { transform: translateX(-130%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+.banner-cta {
+  position: relative;
+  overflow: hidden;
+  animation: banner-cta-ripple 3.6s ease-out infinite;
+}
+.banner-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  animation: banner-cta-shine 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-gradient, .banner-float, .banner-blob, .banner-confetti, .banner-sparkle,
+  .banner-bubble, .banner-cta, .banner-cta::after {
+    animation: none !important;
+  }
+}
+
+/* ---- Premium look for every page except Home -------------------------------
+   Soft lavender fading to warm ivory, brand serif headings, muted gold hairlines,
+   quiet white panels and plum buttons. Opt in with .page-pop on a page's root.
+   (Class names keep the "pop-" prefix so no page needs touching.) */
+
+@layer components {
+
+.page-pop {
+  min-height: 100vh;
+  font-family: theme(--font-body);
+  color: #2A0F4A;
+  background-color: #FAF8F5;
+  background-image: linear-gradient(180deg, #EEE6F8 0, #F4EEFA 240px, #F9F6FB 480px, #FAF8F5 720px);
+  background-repeat: no-repeat;
+}
+
+/* ---- Components. The old .pop-* names are kept as aliases so existing pages need no edits. ---- */
+
+.card, .pop-card {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+
+/* Small section label: tracked gold caps over a hairline */
+.pop-tag {
+  display: block;
+  color: #8B6B2E;
+  border-bottom: 1px solid #E7DCC3;
+  padding-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.input, .pop-input {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+.input:focus, .pop-input:focus { outline: 2px solid rgba(201, 162, 74, 0.55); outline-offset: 1px; border-color: var(--gold); }
+.input:disabled { opacity: 0.6; cursor: not-allowed; }
+.label { display: block; margin-bottom: 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+.input-error, .input-error:focus { border-color: var(--danger); }
+.field-error { margin-top: 0.3rem; font-size: 0.75rem; color: var(--danger); }
+.alert-error, .alert-success {
+  border-radius: var(--radius-ctl);
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  border: 1px solid transparent;
+}
+.alert-error { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 25%, transparent); }
+.alert-success { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 25%, transparent); }
+
+.btn, .pop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: var(--radius-ctl);
+  padding: 0.65rem 1.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px -8px rgba(42, 15, 74, 0.45);
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+}
+.btn:hover, .pop-btn:hover { background: var(--accent-hover); box-shadow: 0 10px 20px -8px rgba(42, 15, 74, 0.5); }
+.btn:active, .pop-btn:active { transform: scale(0.97); transition-duration: 0.1s; }
+.btn:disabled, .pop-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-secondary, .pop-btn-light { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line) inset; }
+.btn-secondary:hover, .pop-btn-light:hover { background: var(--surface-2); box-shadow: 0 0 0 1px var(--gold) inset; }
+.btn-danger { background: #B91C1C; color: #fff; box-shadow: 0 10px 22px -10px rgba(185, 28, 28, 0.6); }
+.btn-danger:hover { background: #991B1B; box-shadow: 0 14px 26px -10px rgba(185, 28, 28, 0.6); }
+.btn-danger-soft { background: var(--danger-soft); color: var(--danger); box-shadow: none; }
+.btn-danger-soft:hover { background: color-mix(in srgb, var(--danger) 18%, var(--surface)); box-shadow: none; }
+.btn-sm { padding: 0.45rem 0.95rem; font-size: 0.72rem; }
+
+/* Filter / option pills (admin tabs, order status chips, banner effects) */
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.chip:hover { border-color: var(--gold); }
+.chip[aria-pressed="true"], .chip-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Text-style action inside tables and toolbars: "Edit", "Delete", "View all →" */
+.btn-link { font-size: 0.875rem; font-weight: 600; color: var(--link); background: none; padding: 0; border: 0; }
+.btn-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.btn-link:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-link-muted { color: var(--ink-soft); font-weight: 500; }
+.btn-link-danger { color: var(--ink-soft); font-weight: 500; }
+.btn-link-danger:hover { color: var(--danger); text-decoration: none; }
+
+/* Data tables (admin + seller) */
+.data-table { width: 100%; font-size: 0.875rem; color: var(--ink); }
+.data-table thead th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.data-table thead th.text-right { text-align: right; }
+.data-table tbody tr { border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.data-table tbody tr:first-child { border-top: 0; }
+.data-table tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+
+.stat-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-ink); }
+.stat-value { margin-top: 0.25rem; font-family: theme(--font-display); font-size: 1.9rem; line-height: 1.1; color: var(--ink); }
+}
+
+/* Unlayered on purpose: the global h1/h2/h3 rule above is unlayered too, and would beat a layered one. */
+.page-pop h1, .page-pop h2, .page-pop h3 {
+  font-family: theme(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+
+/* Hide scrollbars on horizontally scrollable strips; touch, trackpad and drag scrolling still work. */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---- Global keyboard focus ring ----
+   Shows only for keyboard users (not on mouse click). It lives in the base layer so any
+   Tailwind utility (outline-none, focus-visible:ring-*, ...) on a component overrides it. */
+@layer base {
+  :where(a, button, [role="button"], summary, select, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  :where(input, textarea, select):focus-visible { outline-offset: 0; }
+  .dark :where(a, button, [role="button"], summary, select, input, textarea, [tabindex]):focus-visible {
+    outline-color: var(--gold);
+  }
+}
+
+/* ---- Toasts: dark card in light mode, lifted violet card in dark mode ---- */
+.toast-card { background: #1E0B36; color: #fff; border: 1px solid rgba(255, 255, 255, 0.08); }
+.toast-card .toast-action { color: #F5C542; }
+.toast-card .toast-close { color: rgba(255, 255, 255, 0.6); }
+.toast-card .toast-close:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.dark .toast-card { background: #382E52; border-color: rgba(255, 255, 255, 0.14); }
+
+/* ---------- Cart page: backdrop + reward shimmer ---------- */
+.cart-dots {
+  background-image: radial-gradient(rgba(90, 40, 140, 0.16) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+}
+@keyframes cart-drift-a { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(60px, 40px) scale(1.12); } }
+@keyframes cart-drift-b { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-70px, 30px) scale(0.92); } }
+@keyframes cart-drift-c { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(40px, -50px); } }
+.cart-blob-a { animation: cart-drift-a 18s ease-in-out infinite; }
+.cart-blob-b { animation: cart-drift-b 22s ease-in-out infinite; }
+.cart-blob-c { animation: cart-drift-c 26s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cart-blob { animation: none; }
+}
+.dark .cart-dots { background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.2px); }
+.dark .cart-blob { opacity: 0.45; }
+
+/* ---------- Cart / Checkout look: "tinted" (switch in src/config/checkoutLook.js) ---------- */
+html:not(.dark) [data-look='tinted'] .pop-card {
+  background: #efe6fa;
+  border: 1px solid #d9c8f0;
+  box-shadow: none;
+}
+html:not(.dark) [data-look='tinted'] .pop-card .ring-1 { --tw-ring-color: #d9c8f0; }
+html:not(.dark) [data-look='tinted'] .pop-card .border-gray-200,
+html:not(.dark) [data-look='tinted'] .pop-card .border-gray-300 { border-color: #d9c8f0; }
+html:not(.dark) [data-look='tinted'] .price-panel {
+  background: linear-gradient(160deg, #2a0f4a, #4a1d7a);
+  border-color: transparent;
+  box-shadow: 0 20px 40px -12px rgba(42, 15, 74, 0.45);
+}
+html:not(.dark) [data-look='tinted'] .price-panel * { color: #f3eafc; border-color: rgba(255, 255, 255, 0.2); }
+html:not(.dark) [data-look='tinted'] .price-panel [class*='text-green'] { color: #86efac; }
+html:not(.dark) [data-look='tinted'] .price-panel [class*='bg-green'] { background: rgba(255, 255, 255, 0.12); }
+html:not(.dark) [data-look='tinted'] .price-panel svg { color: #d8b4fe; }
+html:not(.dark) [data-look='tinted'] .price-panel input { color: #2a0f4a; background: #fff; }
+html:not(.dark) [data-look='tinted'] .price-panel .pop-btn {
+  background: linear-gradient(90deg, #e91e63, #a855f7);
+  color: #fff;
+  border-color: transparent;
+}
+html:not(.dark) [data-look='tinted'] .price-panel .btn-secondary { background: #fff; color: #2a0f4a; }
+
+/* ---------- Cart / Checkout look: "warm" (warm page tint, white cards, gold borders) ---------- */
+html:not(.dark) [data-look='warm'] {
+  background: linear-gradient(180deg, #f8eddb 0%, #fbf5ea 60%, #fbf7f0 100%);
+}
+html:not(.dark) [data-look='warm'] .pop-card {
+  background: #fff;
+  border: 1px solid #ecd9ae;
+  box-shadow: 0 2px 0 #ecd9ae;
+}
+html:not(.dark) [data-look='warm'] .pop-card .ring-1 { --tw-ring-color: #ecd9ae; }
+html:not(.dark) [data-look='warm'] .pop-card .border-gray-200,
+html:not(.dark) [data-look='warm'] .pop-card .border-gray-300 { border-color: #ecd9ae; }
+html:not(.dark) [data-look='warm'] .cart-dots { background-image: radial-gradient(rgba(160, 120, 40, 0.22) 1px, transparent 1.2px); }
+html:not(.dark) [data-look='warm'] .cart-blob-a { background: rgba(247, 190, 140, 0.45); }
+html:not(.dark) [data-look='warm'] .cart-blob-b { background: rgba(233, 196, 106, 0.40); }
+html:not(.dark) [data-look='warm'] .cart-blob-c { background: rgba(240, 150, 120, 0.30); }
+
+/* The real main photo stays hidden while the flying copy lands on top of it. */
+.product-gallery[data-morphing] > .swiper:first-child { opacity: 0; }
+
+/* Category marquee: slow, pauses on hover/focus, still for reduced motion. */
+.marquee-track { animation: marquee-scroll 45s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none !important; }
+}

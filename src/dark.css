@@ -1,0 +1,176 @@
+/* src/dark.css — dark theme. Active when <html> has the "dark" class (see ThemeToggle).
+   Remaps the colours the app already uses, so no component needs dark: variants.
+   Palette: page #211A33 · surface #2C2342 · raised #382E52 · text #F4F0FB / #B3A7CB */
+
+:root.dark { color-scheme: dark; }
+.dark body { background: #211A33; color: #D3C9E6; }
+.dark .page-pop { color: #D3C9E6; background-color: #211A33;
+  background-image: linear-gradient(180deg, #3A2E60 0, #30254F 260px, #281F40 520px, #211A33 800px); }
+.dark .pop-tag { color: #E9CB85; border-bottom-color: rgba(255,255,255,.15); }
+.dark input, .dark textarea, .dark select { color: #F4F0FB; background-color: #271F3C; border-color: rgba(255,255,255,.22); }
+.dark input::placeholder, .dark textarea::placeholder { color: #B3A8CA; }
+.dark input[type="radio"], .dark input[type="checkbox"] { background-color: transparent; }
+.dark option { background: #2C2342; color: #F4F0FB; }
+/* nav icons are black-outlined GIFs: flip lightness, keep hue, drop the (now black) box */
+.dark header img[src$=".gif"] { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+.dark ::selection { background: rgba(236,30,99,.45); color: #fff; }
+.dark hr { border-color: rgba(255,255,255,.15); }
+
+.dark .bg-white { background-color: #2C2342; }
+.dark .hover\:bg-white:hover { background-color: #2C2342; }
+.dark .bg-gray-50 { background-color: #271F3C; }
+.dark .hover\:bg-gray-50:hover { background-color: #271F3C; }
+.dark .bg-gray-100 { background-color: #382E52; }
+.dark .hover\:bg-gray-100:hover { background-color: #382E52; }
+.dark .bg-gray-200 { background-color: #3F3560; }
+.dark .hover\:bg-gray-200:hover { background-color: #3F3560; }
+.dark .bg-gray-300 { background-color: #4A3F68; }
+.dark .hover\:bg-gray-300:hover { background-color: #4A3F68; }
+.dark .bg-brand-cream { background-color: #271F3C; }
+.dark .hover\:bg-brand-cream:hover { background-color: #271F3C; }
+.dark .bg-\[\#F6F2FB\] { background-color: #382E52; }
+.dark .hover\:bg-\[\#F6F2FB\]:hover { background-color: #382E52; }
+.dark .bg-\[\#F5F3EE\] { background-color: #271F3C; }
+.dark .hover\:bg-\[\#F5F3EE\]:hover { background-color: #271F3C; }
+.dark .bg-\[\#F3F4F7\] { background-color: #211A33; }
+.dark .hover\:bg-\[\#F3F4F7\]:hover { background-color: #211A33; }
+.dark .bg-\[\#f2f2f2\] { background-color: #382E52; }
+.dark .hover\:bg-\[\#f2f2f2\]:hover { background-color: #382E52; }
+.dark .bg-\[\#FBF6EA\] { background-color: #33283F; }
+.dark .hover\:bg-\[\#FBF6EA\]:hover { background-color: #33283F; }
+.dark .bg-\[\#F3E8FF\] { background-color: #35264F; }
+.dark .hover\:bg-\[\#F3E8FF\]:hover { background-color: #35264F; }
+.dark .bg-\[\#2A0F4A\] { background-color: #6D28D9; }
+.dark .hover\:bg-\[\#2A0F4A\]:hover { background-color: #6D28D9; }
+.dark .bg-yellow-50 { background-color: rgba(250,204,21,.13); }
+.dark .hover\:bg-yellow-50:hover { background-color: rgba(250,204,21,.13); }
+.dark .bg-amber-50 { background-color: rgba(245,158,11,.13); }
+.dark .hover\:bg-amber-50:hover { background-color: rgba(245,158,11,.13); }
+.dark .bg-blue-50 { background-color: rgba(59,130,246,.15); }
+.dark .hover\:bg-blue-50:hover { background-color: rgba(59,130,246,.15); }
+.dark .bg-indigo-50 { background-color: rgba(99,102,241,.16); }
+.dark .hover\:bg-indigo-50:hover { background-color: rgba(99,102,241,.16); }
+.dark .bg-green-50 { background-color: rgba(34,197,94,.14); }
+.dark .hover\:bg-green-50:hover { background-color: rgba(34,197,94,.14); }
+.dark .bg-red-50 { background-color: rgba(239,68,68,.14); }
+.dark .hover\:bg-red-50:hover { background-color: rgba(239,68,68,.14); }
+.dark .bg-red-100 { background-color: rgba(239,68,68,.2); }
+.dark .hover\:bg-red-100:hover { background-color: rgba(239,68,68,.2); }
+.dark .bg-pink-50\/40 { background-color: rgba(236,30,99,.10); }
+.dark .hover\:bg-pink-50\/40:hover { background-color: rgba(236,30,99,.10); }
+.dark .bg-pink-50\/50 { background-color: rgba(236,30,99,.12); }
+.dark .hover\:bg-pink-50\/50:hover { background-color: rgba(236,30,99,.12); }
+.dark .text-brand-deep { color: #F4F0FB; }
+.dark .hover\:text-brand-deep:hover { color: #F4F0FB; }
+.dark .text-\[\#2A0F4A\] { color: #F4F0FB; }
+.dark .hover\:text-\[\#2A0F4A\]:hover { color: #F4F0FB; }
+.dark .text-\[\#4B3A66\] { color: #D3C9E6; }
+.dark .hover\:text-\[\#4B3A66\]:hover { color: #D3C9E6; }
+.dark .text-gray-900 { color: #F4F0FB; }
+.dark .hover\:text-gray-900:hover { color: #F4F0FB; }
+.dark .text-gray-800 { color: #F4F0FB; }
+.dark .hover\:text-gray-800:hover { color: #F4F0FB; }
+.dark .text-gray-700 { color: #D3C9E6; }
+.dark .hover\:text-gray-700:hover { color: #D3C9E6; }
+.dark .text-gray-600 { color: #B3A7CB; }
+.dark .hover\:text-gray-600:hover { color: #B3A7CB; }
+.dark .text-gray-500 { color: #B3A8CA; }
+.dark .hover\:text-gray-500:hover { color: #B3A8CA; }
+.dark .text-gray-400 { color: #B3A8CA; }
+.dark .hover\:text-gray-400:hover { color: #B3A8CA; }
+.dark .text-gray-300 { color: #B3A8CA; }
+.dark .hover\:text-gray-300:hover { color: #B3A8CA; }
+.dark .text-gray-200 { color: #756A8E; }
+.dark .hover\:text-gray-200:hover { color: #756A8E; }
+.dark .text-brand-purple { color: #CDB0FF; }
+.dark .hover\:text-brand-purple:hover { color: #CDB0FF; }
+.dark .text-brand-pink { color: #FF8AAE; }
+.dark .hover\:text-brand-pink:hover { color: #FF4D85; }
+.dark .text-\[\#9A7420\] { color: #E9CB85; }
+.dark .hover\:text-\[\#9A7420\]:hover { color: #E9CB85; }
+.dark .text-\[\#8B6B2E\] { color: #E9CB85; }
+.dark .hover\:text-\[\#8B6B2E\]:hover { color: #E9CB85; }
+.dark .text-brand-deep\/70 { color: rgba(244,240,251,.78); }
+.dark .hover\:text-brand-deep\/70:hover { color: rgba(244,240,251,.78); }
+.dark .text-brand-deep\/60 { color: rgba(244,240,251,.66); }
+.dark .hover\:text-brand-deep\/60:hover { color: rgba(244,240,251,.66); }
+.dark .text-brand-deep\/50 { color: rgba(244,240,251,.55); }
+.dark .hover\:text-brand-deep\/50:hover { color: rgba(244,240,251,.55); }
+.dark .text-brand-deep\/40 { color: rgba(244,240,251,.45); }
+.dark .hover\:text-brand-deep\/40:hover { color: rgba(244,240,251,.45); }
+.dark .text-green-600 { color: #4ADE80; }
+.dark .hover\:text-green-600:hover { color: #4ADE80; }
+.dark .text-green-700 { color: #4ADE80; }
+.dark .hover\:text-green-700:hover { color: #4ADE80; }
+.dark .text-red-500 { color: #FB7185; }
+.dark .hover\:text-red-500:hover { color: #FB7185; }
+.dark .text-red-600 { color: #FB7185; }
+.dark .hover\:text-red-600:hover { color: #FB7185; }
+.dark .text-red-700 { color: #FDA4AF; }
+.dark .hover\:text-red-700:hover { color: #FDA4AF; }
+.dark .text-yellow-600 { color: #FACC15; }
+.dark .hover\:text-yellow-600:hover { color: #FACC15; }
+.dark .text-yellow-700 { color: #FACC15; }
+.dark .hover\:text-yellow-700:hover { color: #FACC15; }
+.dark .text-yellow-800 { color: #FDE047; }
+.dark .hover\:text-yellow-800:hover { color: #FDE047; }
+.dark .text-amber-700 { color: #FBBF24; }
+.dark .hover\:text-amber-700:hover { color: #FBBF24; }
+.dark .text-blue-700 { color: #93C5FD; }
+.dark .hover\:text-blue-700:hover { color: #93C5FD; }
+.dark .text-indigo-700 { color: #A5B4FC; }
+.dark .hover\:text-indigo-700:hover { color: #A5B4FC; }
+.dark .border-gray-50 { border-color: rgba(255,255,255,.10); }
+.dark .hover\:border-gray-50:hover { border-color: rgba(255,255,255,.10); }
+.dark .border-gray-100 { border-color: rgba(255,255,255,.10); }
+.dark .hover\:border-gray-100:hover { border-color: rgba(255,255,255,.10); }
+.dark .border-gray-200 { border-color: rgba(255,255,255,.15); }
+.dark .hover\:border-gray-200:hover { border-color: rgba(255,255,255,.15); }
+.dark .border-gray-300 { border-color: rgba(255,255,255,.22); }
+.dark .hover\:border-gray-300:hover { border-color: rgba(255,255,255,.22); }
+.dark .border-gray-300\/70 { border-color: rgba(255,255,255,.15); }
+.dark .hover\:border-gray-300\/70:hover { border-color: rgba(255,255,255,.15); }
+.dark .border-\[\#D9CFE6\] { border-color: rgba(255,255,255,.22); }
+.dark .hover\:border-\[\#D9CFE6\]:hover { border-color: rgba(255,255,255,.22); }
+.dark .border-\[\#E4D3F2\] { border-color: rgba(255,255,255,.15); }
+.dark .hover\:border-\[\#E4D3F2\]:hover { border-color: rgba(255,255,255,.15); }
+.dark .border-brand-deep\/10 { border-color: rgba(255,255,255,.10); }
+.dark .hover\:border-brand-deep\/10:hover { border-color: rgba(255,255,255,.10); }
+.dark .border-\[\#2A0F4A\] { border-color: #6D28D9; }
+.dark .hover\:border-\[\#2A0F4A\]:hover { border-color: #6D28D9; }
+.dark .border-red-200 { border-color: rgba(251,113,133,.35); }
+.dark .hover\:border-red-200:hover { border-color: rgba(251,113,133,.35); }
+.dark .border-red-300 { border-color: rgba(251,113,133,.5); }
+.dark .hover\:border-red-300:hover { border-color: rgba(251,113,133,.5); }
+.dark .border-gray-900 { border-color: rgba(255,255,255,.22); }
+.dark .hover\:border-gray-900:hover { border-color: rgba(255,255,255,.22); }
+.dark .divide-gray-50 > :not(:last-child) { border-color: rgba(255,255,255,.10); }
+.dark .divide-gray-100 > :not(:last-child) { border-color: rgba(255,255,255,.10); }
+.dark .divide-gray-200 > :not(:last-child) { border-color: rgba(255,255,255,.15); }
+.dark .ring-black\/5 { --tw-ring-color: rgba(255,255,255,.1); }
+.dark .ring-black\/10 { --tw-ring-color: rgba(255,255,255,.16); }
+.dark .ring-red-100 { --tw-ring-color: rgba(251,113,133,.3); }
+.dark .ring-pink-100 { --tw-ring-color: rgba(236,30,99,.3); }
+
+/* translucent white chips / bars become translucent dark surfaces */
+.dark .bg-white\/95 { background-color: rgba(44,35,66,.95); }
+.dark .bg-white\/90 { background-color: rgba(44,35,66,.92); }
+.dark .bg-white\/70 { background-color: rgba(44,35,66,.78); }
+.dark .bg-white\/95, .dark .bg-white\/90, .dark .bg-white\/70 { outline: 1px solid rgba(255,255,255,.22); outline-offset: -1px; }
+.dark .hover\:bg-white:hover { background-color: #382E52; }
+/* dark-navy buttons would vanish on a dark page: use the brand purple */
+.dark button.bg-brand-deep, .dark a.bg-brand-deep { background-color: #6D28D9; }
+.dark button.hover\:bg-brand-deep:hover, .dark a.hover\:bg-brand-deep:hover { background-color: #6D28D9; }
+.dark button.hover\:bg-brand-purple:hover { background-color: #7C3AED; }
+
+
+/* ---- Order placed hero (emerald card) ---- */
+.dark section[aria-labelledby="order-placed-title"] { background: #1F3A33; border-color: #2F5A4E; }
+.dark section[aria-labelledby="order-placed-title"] h2 { color: #A7F3D0; }
+.dark section[aria-labelledby="order-placed-title"] > p,
+.dark section[aria-labelledby="order-placed-title"] dt { color: #9FD8C3; }
+.dark section[aria-labelledby="order-placed-title"] dl > div { background: #2C2342; border-color: #453A64; }
+.dark section[aria-labelledby="order-placed-title"] dd { color: #F4F0FB; }
+
+/* Empty-state line art: lighter plum so it stays visible on the dark canvas */
+.dark .empty-art { color: #C9B2F2; }

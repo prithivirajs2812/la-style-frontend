@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LA Style – Your Style. Your Statement.</title>
+    <meta name="description" content="Shop the latest fashion trends at LA Style: new arrivals, top deals and top-rated picks for every wardrobe." />
+    <meta name="theme-color" content="#1E0B36" />
+    <meta property="og:site_name" content="LA Style" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LA Style – Your Style. Your Statement." />
+    <meta property="og:description" content="Shop the latest fashion trends at LA Style: new arrivals, top deals and top-rated picks for every wardrobe." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Apply the saved/device theme before first paint so dark mode doesn't flash light -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('lastyle.theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
